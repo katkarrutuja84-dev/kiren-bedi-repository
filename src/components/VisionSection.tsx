@@ -13,6 +13,9 @@ export function VisionSection() {
           src={OFFICER_IMAGES.civicFlag}
           alt=""
           referrerPolicy="no-referrer"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
           className="h-full w-full object-cover object-center opacity-[0.22]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A1628]/95 via-[#0A1628]/82 to-[#060D17]/95" />

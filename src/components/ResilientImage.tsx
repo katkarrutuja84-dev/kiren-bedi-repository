@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Shield } from 'lucide-react';
 
 interface ResilientImageProps {
@@ -16,8 +16,23 @@ export function ResilientImage({
   fallbackTitle = 'Illustrative Visual',
   loading = 'lazy',
 }: ResilientImageProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+    const node = imgRef.current;
+    if (node && node.complete) {
+      if (node.naturalWidth > 0) {
+        setIsLoaded(true);
+      } else if (src) {
+        setHasError(true);
+      }
+    } else {
+      setIsLoaded(false);
+    }
+  }, [src]);
 
   if (hasError) {
     return (
@@ -35,6 +50,7 @@ export function ResilientImage({
 
   return (
     <img
+      ref={imgRef}
       src={src}
       alt={alt}
       loading={loading}

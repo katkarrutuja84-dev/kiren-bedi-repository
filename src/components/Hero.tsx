@@ -9,8 +9,6 @@ import { AnimatedCounter } from './AnimatedCounter';
 import { ChakraMotif, TricolorDivider } from './ChakraMotif';
 import { ResilientImage } from './ResilientImage';
 
-const DEFAULT_HERO_PORTRAIT =
-  '/src/assets/images/hero_woman_ips_illustrative_1798270518364.jpg';
 const STORAGE_KEY = 'hero_uploaded_portrait';
 
 export function Hero() {
@@ -94,7 +92,7 @@ export function Hero() {
     }
   };
 
-  const activePortrait = customPhoto ?? DEFAULT_HERO_PORTRAIT;
+  const activePortrait = customPhoto ?? OFFICER_IMAGES.portrait;
   const activeAlt = customPhoto
     ? 'User-uploaded portrait displayed in the hero section'
     : 'Illustrative portrait of a senior woman Indian Police Service officer in khaki uniform against a midnight navy backdrop with subtle tricolor ambient lighting — not an authentic photograph of Kiran Bedi';
@@ -110,6 +108,9 @@ export function Hero() {
           src={OFFICER_IMAGES.civicFlag}
           alt=""
           referrerPolicy="no-referrer"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
           className="h-full w-full object-cover object-center opacity-[0.14] mix-blend-luminosity"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[#060D17]/95 via-[#0A1628]/88 to-[#0A1628]/95" />

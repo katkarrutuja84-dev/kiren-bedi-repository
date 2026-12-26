@@ -1,3 +1,10 @@
+import portraitImg from '../assets/images/hero_woman_ips_illustrative_1798270518364.jpg';
+import academyParadeImg from '../assets/images/gallery_academy_parade_1798269618437.jpg';
+import communityDialogueImg from '../assets/images/gallery_community_dialogue_1798269619042.jpg';
+import publicAwarenessImg from '../assets/images/gallery_public_awareness_1798269621040.jpg';
+import commandBriefingImg from '../assets/images/gallery_command_briefing_1798269621959.jpg';
+import civicFlagImg from '../assets/images/gallery_civic_flag_1798269621949.jpg';
+
 export interface ProfileField {
   label: string;
   value: string;
@@ -67,12 +74,12 @@ export interface PillarItem {
 }
 
 export const OFFICER_IMAGES = {
-  portrait: '/src/assets/images/hero_woman_ips_illustrative_1798270518364.jpg',
-  academyParade: '/src/assets/images/gallery_academy_parade_1798269618437.jpg',
-  communityDialogue: '/src/assets/images/gallery_community_dialogue_1798269619042.jpg',
-  publicAwareness: '/src/assets/images/gallery_public_awareness_1798269621040.jpg',
-  commandBriefing: '/src/assets/images/gallery_command_briefing_1798269621959.jpg',
-  civicFlag: '/src/assets/images/gallery_civic_flag_1798269621949.jpg',
+  portrait: portraitImg,
+  academyParade: academyParadeImg,
+  communityDialogue: communityDialogueImg,
+  publicAwareness: publicAwarenessImg,
+  commandBriefing: commandBriefingImg,
+  civicFlag: civicFlagImg,
 } as const;
 
 export const OFFICER_IDENTITY = {

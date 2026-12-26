@@ -17,7 +17,13 @@ export function RevealOnScroll({ children, className = '' }: RevealOnScrollProps
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.98 && rect.bottom > 0) {
       setVisible(true);
       return;
     }
@@ -29,7 +35,7 @@ export function RevealOnScroll({ children, className = '' }: RevealOnScrollProps
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px -20px 0px' }
     );
 
     observer.observe(node);
