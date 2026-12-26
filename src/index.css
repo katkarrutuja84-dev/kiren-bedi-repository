@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #060D17;
+  --color-navy-900: #0A1628;
+  --color-navy-800: #10203A;
+  --color-navy-700: #1B3154;
+  --color-gold-500: #C5A059;
+  --color-gold-400: #D8B772;
+  --color-gold-700: #8A6A28;
+  --color-ivory: #FAF9F6;
+  --color-slate-ink: #141B24;
+  --color-saffron: #D97724;
+  --color-india-green: #1B6B3A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #C5A059;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle Indian tricolor hairline bar */
+.tricolor-rule {
+  background: linear-gradient(
+    90deg,
+    #D97724 0%,
+    #D97724 33.333%,
+    #F8FAFC 33.333%,
+    #F8FAFC 66.666%,
+    #1B6B3A 66.666%,
+    #1B6B3A 100%
+  );
+}
+
+/* Smooth fade-up entrance for compositor-only motion */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-up {
+  animation: revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-up,
+  .reveal-section {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
